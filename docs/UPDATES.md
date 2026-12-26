@@ -1,46 +1,26 @@
-# Desktop updates and releases
+# Desktop frontend updates
 
-PC Control Center uses the official Tauri 2 updater with signed artifacts hosted on GitHub Releases.
+PC Control Center keeps its installed Windows desktop shell. Routine application updates are delivered as a ZIP containing frontend files only. The user never has to download, open, or run that ZIP, and routine frontend releases do not build NSIS/MSI installers.
 
-## Update flow
+## Automatic delivery
 
-1. A maintainer merges tested changes into `main`.
-2. The app version is incremented in both `package.json` and `src-tauri/tauri.conf.json` (keep them identical).
-3. A maintainer pushes a matching version tag, for example `v0.2.0`.
-4. GitHub Actions builds the Windows NSIS/MSI packages, signs updater artifacts and publishes the release plus `latest.json`.
-5. Installed desktop clients check on startup and every six hours. The Settings > Updates panel also supports a manual check.
-6. The user can review the version and release notes, then choose **Download and install**. Tauri verifies the signature before installing. Windows may close the app while the installer applies the update.
+1. A change is pushed to `main`.
+2. GitHub Actions runs the TypeScript checks and Vite production build.
+3. The workflow packages `dist/` as `frontend-update.zip`, calculates SHA-256, and publishes the ZIP plus `frontend-update.json` to a GitHub Release.
+4. The desktop app checks the latest manifest on startup and every six hours. Settings also supports a manual check.
+5. When the user confirms, the native host downloads the ZIP, checks its SHA-256, rejects unsafe archive paths and symbolic links, extracts to a staging directory, and swaps the frontend directory.
+6. The app reloads the local frontend. User settings and application data remain outside the replaceable frontend directory.
 
-A normal website deployment or GitHub Pages refresh does not replace the installed desktop executable. Web content and native desktop releases are separate delivery channels: website changes appear on the website; native code changes require a new signed desktop release. Do not make the desktop app load arbitrary remote JavaScript as a substitute for signed releases.
+The installed frontend is served through the local `pccontrol://` protocol. A bundled fallback remains available if the downloaded frontend is missing or invalid. The previous frontend directory is retained as a rollback copy.
 
-## One-time signing setup
+## Scope and limitations
 
-Tauri refuses unsigned updates. Generate a key pair locally using the Tauri CLI:
+- This channel updates React, CSS, images, and other files produced in `dist/`.
+- It does not replace the Tauri/Rust executable or native dependencies. Changes to native commands, permissions, drivers, or Rust code require a separate native-host update channel. This workflow intentionally does not produce a new installer for every frontend change.
+- The ZIP is an internal package. The app downloads and applies it; the user does not handle it.
+- SHA-256 detects corruption and mismatched downloads. It is not a digital signature. Before broad public distribution, add detached signature verification for the manifest using a public key embedded in the installed host.
+- Automatic checks never force a restart; applying an update requires confirmation in Settings.
 
-```powershell
-npm install
-npm run tauri signer generate -- -w "$HOME\.tauri\pc-control-center.key"
-```
+## Publishing
 
-The command prints a public key and creates a private key file. Keep the private key and its password private and backed up. Never commit the private key, paste it into source code, or send it in chat.
-
-1. Copy the generated **public key only** into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, replacing `REPLACE_WITH_TAURI_UPDATER_PUBLIC_KEY`.
-2. In GitHub repository Settings > Secrets and variables > Actions, add:
-   - `TAURI_SIGNING_PRIVATE_KEY`: the full private key file contents.
-   - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: the password used when generating the key (empty only if you deliberately generated an unencrypted key).
-3. Keep the public key fixed for all future releases. Losing the private key means existing installations cannot accept future signed updates.
-
-## Release checklist
-
-- [ ] All changes are merged and CI is green.
-- [ ] Update `package.json` and `src-tauri/tauri.conf.json` to the same new SemVer version.
-- [ ] Confirm the updater public key is the one paired with the protected GitHub secret.
-- [ ] Push the matching tag, such as `v0.2.0`.
-- [ ] Confirm the release contains NSIS/MSI installers, signatures and `latest.json`.
-- [ ] Test update detection and installation from the previous published version on a Windows machine.
-
-## Current setup status
-
-The updater plugin, startup polling, Settings update panel, release workflow and documentation are committed on the feature branch. Automatic updates are **not production-ready** until the real public key is installed, both GitHub Actions secrets are configured, the Windows release workflow succeeds, and an upgrade from an older installed build is tested.
-
-The updater currently checks automatically but does not force-install an update. The user confirms installation from Settings. This avoids interrupting work unexpectedly. The update signature is mandatory and must never be disabled.
+Every push to `main` creates a frontend-only release. This workflow does not build installers or require Tauri updater signing secrets.

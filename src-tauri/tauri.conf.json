@@ -7,59 +7,35 @@
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:3000",
     "beforeBuildCommand": "npm run build",
-    "frontendDist": "../dist"
+    "frontendDist": "pccontrol://localhost/index.html"
   },
   "app": {
-    "windows": [
-      {
-        "title": "PC Control Center",
-        "width": 1440,
-        "height": 920,
-        "minWidth": 1060,
-        "minHeight": 680,
-        "center": true,
-        "resizable": true,
-        "fullscreen": false
-      }
-    ],
-    "security": {
-      "capabilities": [
-        "default"
-      ]
-    }
+    "windows": [{
+      "title": "PC Control Center",
+      "width": 1440,
+      "height": 920,
+      "minWidth": 1060,
+      "minHeight": 680,
+      "center": true,
+      "resizable": true,
+      "fullscreen": false
+    }],
+    "security": { "capabilities": ["default"] }
   },
   "bundle": {
     "active": true,
-    "targets": [
-      "nsis",
-      "msi"
-    ],
+    "targets": ["nsis", "msi"],
     "category": "Utility",
     "shortDescription": "Windows workspace and system control center",
     "longDescription": "A modular desktop workspace for Windows system insights, file organization, media, widgets and personalization.",
-    "windows": {
-      "nsis": {
-        "installMode": "currentUser"
-      }
-    },
+    "windows": { "nsis": { "installMode": "currentUser" } },
+    "resources": { "../dist/": "frontend-fallback/" },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ],
-    "createUpdaterArtifacts": true
-  },
-  "plugins": {
-    "updater": {
-      "pubkey": "REPLACE_WITH_TAURI_UPDATER_PUBLIC_KEY",
-      "endpoints": [
-        "https://github.com/Layo12gamer/PC-CONTROLLER/releases/latest/download/latest.json"
-      ],
-      "windows": {
-        "installMode": "passive"
-      }
-    }
+    ]
   }
 }
