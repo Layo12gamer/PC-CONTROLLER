@@ -1,11 +1,10 @@
 # AI Changelog
 
-## 2026-12-26 — Signed desktop updater foundation
-- Added Tauri updater and process plugins to the Rust host and frontend.
-- Enabled updater artifact generation and configured the GitHub Releases latest.json endpoint.
-- Added least-privilege updater/restart permissions.
-- Added startup and six-hour background update checks.
-- Added a Settings update center with manual check, release notes, progress and user-confirmed installation.
-- Replaced the simple Windows release upload with the official Tauri release action and updater manifest generation.
-- Added `docs/UPDATES.md` with signing setup and release checklist.
-- Production activation still requires the real public key, GitHub signing secrets, successful Windows release, and an end-to-end update test.
+## 2026-12-26 — Internal frontend ZIP updater
+- Replaced the Tauri installer updater flow with an internal frontend ZIP update channel.
+- Added a local `pccontrol://` protocol that serves downloaded frontend files and falls back to bundled assets.
+- Added Rust commands to check the GitHub manifest, download the ZIP, verify SHA-256, reject unsafe paths and symbolic links, stage files and swap the active frontend.
+- Added a GitHub Actions workflow that builds only Vite assets and publishes `frontend-update.zip` plus its manifest on pushes to `main`.
+- Removed the Windows installer release workflow and Tauri updater/process plugins from the update path.
+- Updated AI context and handoff documents to describe frontend-only scope and remaining native-host work.
+- SHA-256 detects corruption but does not authenticate the manifest; signed-manifest verification and Windows end-to-end testing remain outstanding.
