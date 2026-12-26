@@ -29,13 +29,13 @@ export function DashboardModule() {
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold mb-4">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Sistema Óptimo y Protegido</span>
+              <span>Modo demostración · datos simulados</span>
             </div>
             <h2 className="text-3xl font-extrabold text-white tracking-tight mb-2">
-              Welcome back, Eduardo
+              PC Control Center
             </h2>
             <p className="text-slate-400 text-xs leading-relaxed">
-              How's your PC running today? All background services, cooling profiles, and GPU acceleration are fully synchronized.
+              Panel de control en desarrollo. Conecta el agente nativo de Windows para consultar telemetría y ejecutar acciones reales.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -70,7 +70,7 @@ export function DashboardModule() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-white">Processor</h4>
-                  <p className="text-[11px] text-slate-400">Ryzen 9 7950X3D</p>
+                  <p className="text-[11px] text-slate-400">Procesador · muestra</p>
                 </div>
               </div>
               <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-800/50">
@@ -106,7 +106,7 @@ export function DashboardModule() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-white">Memory (RAM)</h4>
-                  <p className="text-[11px] text-slate-400">64 GB DDR5-6000</p>
+                  <p className="text-[11px] text-slate-400">Memoria · muestra</p>
                 </div>
               </div>
               <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-800/50">
@@ -141,7 +141,7 @@ export function DashboardModule() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-white">Video Card</h4>
-                  <p className="text-[11px] text-slate-400">NVIDIA RTX 4090</p>
+                  <p className="text-[11px] text-slate-400">GPU · muestra</p>
                 </div>
               </div>
               <span className="text-xs font-mono text-purple-400 bg-purple-950/60 px-2.5 py-1 rounded-lg border border-purple-800/50">
@@ -176,7 +176,7 @@ export function DashboardModule() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-white">Storage Drive</h4>
-                  <p className="text-[11px] text-slate-400">2TB 990 PRO NVMe</p>
+                  <p className="text-[11px] text-slate-400">Unidad · muestra</p>
                 </div>
               </div>
               <span className="text-xs font-mono text-amber-400 bg-amber-950/60 px-2.5 py-1 rounded-lg border border-amber-800/50">
@@ -272,7 +272,7 @@ export function DashboardModule() {
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <h5 className="font-semibold text-xs text-white">Temperatures</h5>
-                  <p className="text-[10px] text-slate-400">Optimal thermal headroom</p>
+                  <p className="text-[10px] text-slate-400">Datos de demostración; diagnóstico real pendiente.</p>
                 </div>
               </div>
 
@@ -280,7 +280,7 @@ export function DashboardModule() {
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <h5 className="font-semibold text-xs text-white">System Stability</h5>
-                  <p className="text-[10px] text-slate-400">No recent crashes detected</p>
+                  <p className="text-[10px] text-slate-400">Sin conexión al diagnóstico nativo.</p>
                 </div>
               </div>
 
@@ -288,7 +288,7 @@ export function DashboardModule() {
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <h5 className="font-semibold text-xs text-white">Drivers Updated</h5>
-                  <p className="text-[10px] text-slate-400">NVIDIA Game Ready 551.23</p>
+                  <p className="text-[10px] text-slate-400">Versión del controlador no disponible.</p>
                 </div>
               </div>
             </div>

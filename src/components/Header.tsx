@@ -39,6 +39,12 @@ export function Header() {
 
   return (
     <header className="h-16 glass-header px-6 flex items-center justify-between z-20 select-none shrink-0">
+      {/* Native bridge status: these figures are currently sample data until the Windows agent is connected. */}
+      <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-amber-300/15 bg-amber-300/[0.06] text-[10px] font-semibold uppercase tracking-wider text-amber-200/80">
+        <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
+        Demo · datos de muestra
+      </div>
+
       {/* Hardware Pills Overview */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900/60 border border-white/5 text-xs text-slate-300 shadow-inner">

@@ -50,8 +50,8 @@ export function Sidebar() {
             <ShieldCheck className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-bold text-sm tracking-widest uppercase text-white font-mono">IQON <span className="text-[10px] text-blue-400 font-sans normal-case tracking-normal px-1.5 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">PRO</span></h1>
-            <p className="text-[10px] text-slate-400 font-medium">PC Control Center v2.5</p>
+            <h1 className="font-bold text-sm tracking-widest uppercase text-white font-mono">PC <span className="text-[10px] text-blue-300 font-sans normal-case tracking-normal px-1.5 py-0.5 rounded-md bg-blue-500/10 border border-blue-300/20">CONTROL</span></h1>
+            <p className="text-[10px] text-slate-400 font-medium">Windows workspace</p>
           </div>
         </div>
       </div>
@@ -102,13 +102,13 @@ export function Sidebar() {
       <div className="p-4 border-t border-white/5 bg-slate-950/40">
         <div className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs shadow">
-            ED
+            PC
           </div>
           <div className="flex-1 min-w-0">
-            <h5 className="font-semibold text-xs text-white truncate">Eduardo Lahione</h5>
+            <h5 className="font-semibold text-xs text-white truncate">Entorno local</h5>
             <p className="text-[10px] text-emerald-400 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Conectado a Windows</span>
+              <span>Modo demostración</span>
             </p>
           </div>
         </div>

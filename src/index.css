@@ -1,77 +1,172 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --pccc-bg: #080b12;
+  --pccc-surface: rgba(17, 23, 36, 0.66);
+  --pccc-surface-strong: rgba(13, 19, 31, 0.88);
+  --pccc-border: rgba(210, 225, 255, 0.12);
+  --pccc-border-highlight: rgba(226, 237, 255, 0.2);
+  --pccc-text: #f4f7ff;
+  --pccc-muted: #8995aa;
+  --pccc-accent: #8b9cff;
+}
+
 @layer base {
+  * { box-sizing: border-box; }
+  html { background: var(--pccc-bg); }
   body {
-    background-color: #070a12;
-    color: #f8fafc;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(86, 105, 206, 0.16), transparent 34rem),
+      radial-gradient(ellipse at 88% 82%, rgba(105, 73, 165, 0.12), transparent 30rem),
+      var(--pccc-bg);
+    color: var(--pccc-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     overflow: hidden;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
   }
+  button, input, select, textarea { font: inherit; }
+  button:not(:disabled) { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--pccc-accent), white 16%);
+    outline-offset: 3px;
+  }
+  ::selection { background: rgba(139, 156, 255, 0.34); color: white; }
 }
 
-/* Custom Glassmorphism & Glow Utilities */
+/* Liquid-glass surfaces: layered tint, soft edge light and restrained depth. */
 .glass-panel {
-  background: rgba(13, 18, 32, 0.75);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.055), transparent 38%),
+    linear-gradient(135deg, rgba(24,32,50,0.78), rgba(12,17,28,0.72));
+  border: 1px solid var(--pccc-border);
+  border-radius: 19px;
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+  box-shadow:
+    0 22px 60px rgba(0,0,0,0.26),
+    0 2px 10px rgba(0,0,0,0.14),
+    inset 0 1px 0 rgba(255,255,255,0.09);
+  transition: border-color 260ms ease, background 260ms ease, box-shadow 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1);
 }
-
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(420px circle at var(--pointer-x, 85%) var(--pointer-y, 0%), rgba(190,205,255,0.10), transparent 52%),
+    linear-gradient(110deg, rgba(255,255,255,0.035), transparent 30%, transparent 72%, rgba(255,255,255,0.025));
 }
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 74px;
+  height: 54px;
+  pointer-events: none;
+  opacity: .34;
+  background-image: radial-gradient(rgba(210,222,255,.55) .8px, transparent .9px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(135deg, transparent 8%, #000 100%);
+}
+.glass-panel > * { position: relative; }
 .glass-panel-hover:hover {
-  background: rgba(18, 25, 45, 0.85);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: var(--pccc-border-highlight);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.075), transparent 42%),
+    linear-gradient(135deg, rgba(29,39,61,0.86), rgba(13,19,32,0.82));
+  box-shadow: 0 28px 70px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.13);
+  transform: translateY(-2px);
 }
 
 .glass-sidebar {
-  background: rgba(9, 13, 22, 0.85);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(19,25,40,.88), rgba(9,13,22,.91)),
+    rgba(10,14,23,.86);
+  -webkit-backdrop-filter: blur(34px) saturate(150%);
+  backdrop-filter: blur(34px) saturate(150%);
+  border-right: 1px solid rgba(220,232,255,.09);
+  box-shadow: 14px 0 48px rgba(0,0,0,.18), inset -1px 0 0 rgba(255,255,255,.025);
 }
-
 .glass-header {
-  background: rgba(9, 13, 22, 0.75);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(12,17,28,.72);
+  -webkit-backdrop-filter: blur(30px) saturate(155%);
+  backdrop-filter: blur(30px) saturate(155%);
+  border-bottom: 1px solid rgba(220,232,255,.09);
+  box-shadow: 0 10px 32px rgba(0,0,0,.12);
 }
 
-/* Custom Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+/* Fine geometry: subtle angled corner detail, never a repeated hexagon pattern. */
+.glass-sidebar button[style*="border-width: 1px"] {
+  box-shadow: inset 2px 0 0 var(--pccc-accent), 0 8px 22px rgba(0,0,0,.12);
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+header button, aside button, main button {
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
+button:not(:disabled):active { transform: scale(.975); }
+input, select, textarea {
+  color: var(--pccc-text);
+}
+input[type="range"] { accent-color: var(--pccc-accent); }
+table tbody tr { transition: background-color 160ms ease; }
+table tbody tr:hover { background: rgba(190,205,255,.045); }
+
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(190,205,255,.22) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(190,205,255,.28), rgba(130,145,180,.16));
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.06);
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(190,205,255,.42); }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
-
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
-.animate-fade-in {
-  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes glassShimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  25% { opacity: .5; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
 }
-
-.animate-slide-up {
-  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-fade-in { animation: fadeIn 420ms cubic-bezier(.2,.8,.2,1) both; }
+.animate-slide-up { animation: slideUp 420ms cubic-bezier(.2,.8,.2,1) both; }
+.glass-action { position: relative; overflow: hidden; }
+.glass-action::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -35%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
 }
+.glass-action:hover::after { animation: glassShimmer 850ms ease; }
 
+@media (max-width: 900px) {
+  .glass-sidebar { width: 76px !important; }
+  .glass-sidebar h1, .glass-sidebar p, .glass-sidebar .nav-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
