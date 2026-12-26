@@ -47,7 +47,7 @@ function MainLayout() {
 
   return (
     <div
-      className="flex h-screen w-screen overflow-hidden text-slate-100 relative bg-slate-950 font-sans select-none"
+      className="app-shell flex h-screen w-screen overflow-hidden text-slate-100 relative bg-slate-950 font-sans select-none"
       style={{
         backgroundImage: `linear-gradient(to bottom, rgba(2, 6, 23, ${theme.glassOpacity}), rgba(2, 6, 23, 0.95)), url(${theme.wallpaperUrl})`,
         backgroundSize: 'cover',
@@ -57,7 +57,7 @@ function MainLayout() {
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main className="flex-1 overflow-y-auto p-6 custom-scrollbar">
           <div className="max-w-7xl mx-auto">
             {renderModule()}
           </div>
