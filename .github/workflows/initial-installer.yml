@@ -1,0 +1,55 @@
+name: Build initial Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag for the initial installer release"
+        required: true
+        default: "initial-v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-installer:
+    name: Build Windows installers
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Generate application icons
+        run: npm run tauri:icons
+
+      - name: Build Tauri installers
+        run: npm run build:desktop
+
+      - name: Publish initial installer release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: PC Control Center — Initial Windows Installer
+          body: |
+            Initial Windows installation package for PC Control Center.
+
+            Download the NSIS installer (.exe) for the recommended per-user installation.
+            The MSI package is also included as an alternative.
+            
+            Future frontend updates are delivered internally by the app; this installer is for first-time installation.
+          files: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          draft: false
+          prerelease: false
