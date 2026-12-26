@@ -7,7 +7,15 @@
 4. Inspect the exact module and context files before editing.
 
 ## Current architecture
-The app is a React/TypeScript/Vite frontend hosted by Tauri 2 on Windows. The desktop host is still a foundation; most system-facing screens remain prototypes or sample data. Do not claim real process control, telemetry, Spotify control, Explorer replacement or floating native widgets until those capabilities have been implemented and tested.
+The app is a React/TypeScript/Vite frontend hosted by Tauri 2 on Windows. Most system-facing screens remain prototypes or sample data. Do not claim real process control, telemetry, Spotify control, Explorer replacement or floating native widgets until those capabilities have been implemented and tested.
+
+## Current interface
+- Compact dark Liquid Glass dashboard with violet/cyan accents.
+- Primary navigation is Inicio, Rendimiento, Procesos and Configuración; secondary modules live under Más herramientas.
+- The overview uses the existing sample stats and clearly labels them as demonstration data.
+- Tauri creates a Windows tray icon and native menu. The menu can open the app or navigate to Rendimiento, Procesos and Configuración. Closing the main window hides it; Salir exits.
+- The tray menu is a native Windows menu, not a custom glass popup window.
+- The app icon source is `src-tauri/icons/app-icon.svg`; the sidebar mark is `public/assets/pc-control-mark.svg`.
 
 ## Current update implementation
 - The desktop frontend is served locally by the Rust host through the `pccontrol://` URI scheme.
@@ -20,12 +28,12 @@ The app is a React/TypeScript/Vite frontend hosted by Tauri 2 on Windows. The de
 - This channel updates frontend assets only. It does not update the Tauri/Rust executable or native dependencies.
 
 ## Current work boundaries
-The user is separately asking Google AI Studio to implement a large personalization/settings expansion. Coordinate with that work carefully: preserve the updater service, Update Center, app shell and existing project decisions. Avoid overwriting changes made by another tool. If the user imports AI Studio changes, reconcile rather than blindly replace files.
+Preserve the updater service, Update Center, app shell and existing project decisions. Avoid overwriting changes made by another tool. Reconcile imported changes rather than blindly replacing files.
 
 ## Immediate next steps
-1. Run CI and fix TypeScript, Vite or Rust host errors.
+1. Run CI and Windows packaging to verify the new tray feature and generated icon assets.
 2. Test the custom protocol fallback and installed ZIP frontend on Windows.
 3. Add detached signature verification for the update manifest.
 4. Design a separate native-host update channel without returning to installer-per-release delivery.
-5. Continue native read-only telemetry before adding destructive or privileged process controls.
-6. Build the settings system with 125+ functional options, typed schema, persistence, import/export and migrations.
+5. Implement read-only native telemetry before enabling destructive or privileged process controls.
+6. Connect the dashboard to real telemetry and replace demo labels only after end-to-end tests.

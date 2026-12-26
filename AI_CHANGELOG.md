@@ -1,21 +1,21 @@
 # AI Changelog - PC Control Center
 
-## [2.5.0] - 2026-12-25
+## [2.6.0] - 2026-12-26
 ### Added
-- **Comprehensive 156-Option Configuration & Personalization Hub**:
-  - Implemented 15 distinct categories with 156 fully functional configuration options (Appearance & Themes, Interface & Layout, Dashboard, Widgets, Navigation & Shortcuts, Notifications & Sounds, Updates, Application Performance, Gaming & Profiles, File Explorer, Media Center, Automation, Security, Accessibility, and Profiles & Backups).
-  - Centralized schema (`src/config/settingsSchema.ts`) with typed options, categories, descriptions, defaults, and control types (toggle, select, slider, color, number, text).
-  - Global real-time search and filter bar across all 156 options.
-  - Individual setting reset, category reset, and global reset functionality.
-  - JSON configuration export and import backup tools.
-- **High-End Visual Redesign (IQON & Liquid Glass Style)**:
-  - Advanced glassmorphism panels (`.glass-panel`, `.glass-sidebar`, `.glass-header`), glowing borders, radial telemetry gauges, smooth animations, and custom typography.
+- Compact Liquid Glass dashboard aligned with the approved PC Control Center visual direction.
+- Spanish primary navigation for Inicio, Rendimiento, Procesos and Configuración, with secondary modules grouped under Más herramientas.
+- Dashboard overview for CPU, RAM, storage, CPU temperature, network throughput and latency, plus quick navigation cards.
+- Explicit demo-data labels throughout the overview; no simulated metric is presented as live Windows telemetry.
+- New gradient fox/cat mark with a single cyan HUD visor, used by the app sidebar and Tauri icon source.
+- Native Windows system-tray icon and menu for opening the app, jumping to Rendimiento, Procesos and Configuración, and exiting.
+- Closing the main window now hides it to the system tray instead of terminating the process.
+- Reduced default desktop window dimensions for a more compact first impression.
 
-## 2026-12-26 — Internal frontend ZIP updater
-- Replaced the Tauri installer updater flow with an internal frontend ZIP update channel.
-- Added a local `pccontrol://` protocol that serves downloaded frontend files and falls back to bundled assets.
-- Added Rust commands to check the GitHub manifest, download the ZIP, verify SHA-256, reject unsafe paths and symbolic links, stage files and swap the active frontend.
-- Added a GitHub Actions workflow that builds only Vite assets and publishes `frontend-update.zip` plus its manifest on pushes to `main`.
-- Removed the Windows installer release workflow and Tauri updater/process plugins from the update path.
-- Updated AI context and handoff documents to describe frontend-only scope and remaining native-host work.
-- SHA-256 detects corruption but does not authenticate the manifest; signed-manifest verification and Windows end-to-end testing remain outstanding.
+### Changed
+- Replaced the oversized dashboard cards and promotional banner with a denser, more readable information hierarchy.
+- Simplified the top bar and sidebar while preserving access to secondary modules.
+- Kept existing frontend update bootstrap and GitHub ZIP update channel intact.
+
+### Validation
+- CI and Windows packaging must confirm the Tauri tray feature and icon generation on the hosted Windows runner.
+- Native telemetry and actual PC optimization remain unimplemented; the dashboard clearly labels sample values.

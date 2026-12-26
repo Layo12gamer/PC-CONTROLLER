@@ -10,10 +10,17 @@ PC Control Center is a Windows desktop workspace for system insights, process ma
 - GitHub Actions for CI and frontend update packages.
 
 ## Visual direction
-Hybrid Liquid Glass + Fluent Design with translucent materials, subtle blur, gradient edge lighting, controlled reflections, technical/angular accents and clear hierarchy. Avoid generic over-designed dashboards and unnecessary branding.
+Compact dark Liquid Glass + Fluent Design: deep navy surfaces, restrained purple/cyan gradients, fine luminous borders, rounded cards, clear typography and high information density. The primary dashboard should remain compact and show CPU, RAM, storage, temperature and network at a glance. The app mark is a gradient fox/cat mask with one cyan HUD visor. Avoid oversized promotional banners, excessive empty space and unnecessary decorative effects.
+
+## Navigation and tray
+- Primary navigation: Inicio, Rendimiento, Procesos and Configuración.
+- Secondary modules remain accessible under Más herramientas.
+- Windows system tray provides Abrir, Rendimiento, Procesos y recursos, Configuración and Salir.
+- Closing the main window hides it; Salir in the tray menu exits the application.
+- The tray menu is currently a native Windows menu, not a custom floating glass popover.
 
 ## Product rules
-- Never present mock values as real hardware telemetry.
+- Never present mock values as real hardware telemetry. The dashboard labels current sample values as demonstration data.
 - The web build cannot control Windows or update an installed desktop binary.
 - Native features must run through the local Tauri host, with least privilege.
 - Native operations must be reversible where possible and require confirmation for consequential changes.
@@ -30,3 +37,8 @@ Hybrid Liquid Glass + Fluent Design with translucent materials, subtle blur, gra
 
 ## Update system
 See [docs/UPDATES.md](docs/UPDATES.md). The current package hash detects corruption but is not a digital signature; add signed-manifest verification before broad public distribution. Do not describe native-host updates as implemented.
+
+## Current implementation boundary
+- The dashboard is a compact UI layer over the existing sample stats. No native telemetry provider is connected yet.
+- The tray icon/menu and hide-on-close behavior are native Tauri functionality.
+- The menu opens/navigates the existing app; it does not perform PC optimization.
