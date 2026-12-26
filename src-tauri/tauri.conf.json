@@ -11,11 +11,12 @@
   },
   "app": {
     "windows": [{
+      "label": "main",
       "title": "PC Control Center",
-      "width": 1440,
-      "height": 920,
-      "minWidth": 1060,
-      "minHeight": 680,
+      "width": 1160,
+      "height": 760,
+      "minWidth": 940,
+      "minHeight": 620,
       "center": true,
       "resizable": true,
       "fullscreen": false

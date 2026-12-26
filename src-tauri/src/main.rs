@@ -9,7 +9,12 @@ use std::{
 use percent_encoding::percent_decode_str;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use tauri::{http::Response, Manager};
+use tauri::{
+    http::Response,
+    menu::{Menu, MenuItem, PredefinedMenuItem},
+    tray::TrayIconBuilder,
+    Emitter, Manager, WindowEvent,
+};
 
 const UPDATE_MANIFEST_URL: &str = "https://github.com/Layo12gamer/PC-CONTROLLER/releases/latest/download/frontend-update.json";
 const MAX_ARCHIVE_BYTES: usize = 150 * 1024 * 1024;
@@ -130,6 +135,14 @@ async fn install_frontend_update(app: tauri::AppHandle, update: FrontendUpdate) 
     Ok(())
 }
 
+fn show_main_window(app: &tauri::AppHandle, target: Option<&str>) {
+    if let Some(window) = app.get_webview_window("main") {
+        if let Some(module) = target { let _ = app.emit("tray:navigate", module); }
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .register_uri_scheme_protocol("pccontrol", |context, request| {
@@ -144,7 +157,37 @@ fn main() {
                 if current.exists() { fs::remove_dir_all(&current)?; }
                 fs::rename(previous, current)?;
             }
+
+            let open = MenuItem::with_id(app, "open", "Abrir PC Control Center", true, None::<&str>)?;
+            let performance = MenuItem::with_id(app, "performance", "Rendimiento", true, None::<&str>)?;
+            let resources = MenuItem::with_id(app, "resources", "Procesos y recursos", true, None::<&str>)?;
+            let settings = MenuItem::with_id(app, "settings", "Configuración", true, None::<&str>)?;
+            let separator = PredefinedMenuItem::separator(app)?;
+            let quit = MenuItem::with_id(app, "quit", "Salir", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&open, &performance, &resources, &settings, &separator, &quit])?;
+
+            let _tray = TrayIconBuilder::new()
+                .icon(app.default_window_icon().expect("default app icon").clone())
+                .tooltip("PC Control Center")
+                .menu(&menu)
+                .show_menu_on_left_click(true)
+                .on_menu_event(|app, event| match event.id.as_ref() {
+                    "open" => show_main_window(app, Some("dashboard")),
+                    "performance" => show_main_window(app, Some("performance")),
+                    "resources" => show_main_window(app, Some("process-manager")),
+                    "settings" => show_main_window(app, Some("settings")),
+                    "quit" => app.exit(0),
+                    _ => {}
+                })
+                .build(app)?;
+
             Ok(())
+        })
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                api.prevent_close();
+                let _ = window.hide();
+            }
         })
         .invoke_handler(tauri::generate_handler![check_frontend_update, install_frontend_update])
         .run(tauri::generate_context!())
