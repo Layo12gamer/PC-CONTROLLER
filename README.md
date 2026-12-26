@@ -89,7 +89,7 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions ejecuta estas comprobaciones en cada push y pull request. Al publicar un tag con formato `v*` (por ejemplo, `v0.2.0`), el flujo de publicación compila y firma los instaladores de Windows y genera `latest.json` para el actualizador integrado. La configuración de claves y secretos es obligatoria; consulta [docs/UPDATES.md](docs/UPDATES.md).
+GitHub Actions ejecuta estas comprobaciones en cada push y pull request. Cada cambio que llega a `main` genera un paquete interno `frontend-update.zip` con los archivos de la interfaz y un manifiesto de versión. La aplicación lo descarga y aplica desde GitHub sin que tengas que abrir un ZIP ni descargar un instalador nuevo. Consulta [docs/UPDATES.md](docs/UPDATES.md).
 
 ## Seguridad y principios
 
@@ -115,10 +115,11 @@ Antes de modificar el proyecto, lee [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), [G
 - [x] Preferencias visuales guardadas localmente.
 - [x] Primera actualización del sistema Liquid Glass.
 - [x] Estructura inicial Tauri 2 para empaquetado Windows.
-- [x] Flujo de CI y base de publicación firmada para Windows.
-- [x] Base del actualizador Tauri y panel de actualizaciones.
+- [x] Flujo de CI para frontend y host de escritorio.
+- [x] Actualizador interno de frontend mediante paquetes ZIP y panel de actualizaciones.
 - [x] Documentación de contexto y transferencia para asistentes de IA.
-- [ ] Configurar claves de firma y probar una actualización real entre versiones.
+- [ ] Añadir firma criptográfica del manifiesto y probar una actualización real entre versiones en Windows.
+- [ ] Diseñar el canal separado para actualizar el núcleo nativo sin generar instaladores en cada cambio.
 - [ ] Agente nativo y telemetría real.
 - [ ] Administración real y segura de procesos.
 - [ ] Operaciones reales de archivos.
