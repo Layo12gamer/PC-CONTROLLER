@@ -1,6 +1,6 @@
 [package]
 name = "pc-control-center"
-version = "1.0.0"
+version = "1.0.1"
 description = "PC Control Center desktop host"
 authors = ["PC Control Center contributors"]
 edition = "2021"
