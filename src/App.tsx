@@ -10,6 +10,7 @@ import { Header } from './components/Header';
 import { FloatingMusicWidget } from './components/FloatingMusicWidget';
 import { CommandPalette } from './components/CommandPalette';
 import { ToastContainer } from './components/ToastContainer';
+import { UpdateBootstrap } from './components/UpdateBootstrap';
 
 import { DashboardModule } from './modules/DashboardModule';
 import { PerformanceModule } from './modules/PerformanceModule';
@@ -67,6 +68,7 @@ function MainLayout() {
       <FloatingMusicWidget />
       <CommandPalette />
       <ToastContainer />
+      <UpdateBootstrap />
     </div>
   );
 }

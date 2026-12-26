@@ -89,7 +89,7 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions ejecuta estas comprobaciones en cada push y pull request. Al publicar un tag con formato `v*` (por ejemplo, `v0.1.0`), el flujo de publicación compila los instaladores de Windows y los adjunta a un GitHub Release si la compilación termina correctamente.
+GitHub Actions ejecuta estas comprobaciones en cada push y pull request. Cada cambio que llega a `main` genera un paquete interno `frontend-update.zip` con los archivos de la interfaz y un manifiesto de versión. La aplicación lo descarga y aplica desde GitHub sin que tengas que abrir un ZIP ni descargar un instalador nuevo. Consulta [docs/UPDATES.md](docs/UPDATES.md).
 
 ## Seguridad y principios
 
@@ -102,7 +102,11 @@ GitHub Actions ejecuta estas comprobaciones en cada push y pull request. Al publ
 - No usar endpoints privados ni extraer credenciales de servicios externos.
 - No mostrar datos inventados como si fueran telemetría real.
 
-Consulta [SECURITY.md](SECURITY.md) para informar problemas de seguridad y [docs/ROADMAP.md](docs/ROADMAP.md) para conocer el orden de desarrollo.
+Consulta [SECURITY.md](SECURITY.md) para informar problemas de seguridad, [docs/ROADMAP.md](docs/ROADMAP.md) para conocer el orden de desarrollo y [docs/UPDATES.md](docs/UPDATES.md) para publicar actualizaciones.
+
+## Contexto para herramientas de IA
+
+Antes de modificar el proyecto, lee [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), [GEMINI.md](GEMINI.md), [AGENTS.md](AGENTS.md) y [AI_HANDOFF.md](AI_HANDOFF.md). Los cambios asistidos por IA deben registrarse en [AI_CHANGELOG.md](AI_CHANGELOG.md).
 
 ## Estado actual
 
@@ -111,7 +115,11 @@ Consulta [SECURITY.md](SECURITY.md) para informar problemas de seguridad y [docs
 - [x] Preferencias visuales guardadas localmente.
 - [x] Primera actualización del sistema Liquid Glass.
 - [x] Estructura inicial Tauri 2 para empaquetado Windows.
-- [x] Flujos de CI y publicación de instaladores.
+- [x] Flujo de CI para frontend y host de escritorio.
+- [x] Actualizador interno de frontend mediante paquetes ZIP y panel de actualizaciones.
+- [x] Documentación de contexto y transferencia para asistentes de IA.
+- [ ] Añadir firma criptográfica del manifiesto y probar una actualización real entre versiones en Windows.
+- [ ] Diseñar el canal separado para actualizar el núcleo nativo sin generar instaladores en cada cambio.
 - [ ] Agente nativo y telemetría real.
 - [ ] Administración real y segura de procesos.
 - [ ] Operaciones reales de archivos.
