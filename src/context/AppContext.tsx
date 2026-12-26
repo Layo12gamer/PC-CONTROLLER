@@ -13,6 +13,7 @@ import {
   ExtensionItem,
   AppSettings
 } from '../types';
+import { ALL_SETTINGS_SCHEMA, SettingOption } from '../config/settingsSchema';
 
 interface Toast {
   id: string;
@@ -69,6 +70,14 @@ interface AppContextType {
   uninstallExtension: (id: string) => void;
   settings: AppSettings;
   updateSettings: (updates: Partial<AppSettings>) => void;
+  // Comprehensive 156+ Settings System
+  settingsValues: Record<string, any>;
+  updateSettingValue: (id: string, value: any) => void;
+  resetSettingValue: (id: string) => void;
+  resetCategoryValues: (category: string) => void;
+  resetAllSettingsValues: () => void;
+  exportSettingsJson: () => string;
+  importSettingsJson: (jsonStr: string) => boolean;
   toasts: Toast[];
   addToast: (title: string, message: string, type?: Toast['type']) => void;
   removeToast: (id: string) => void;
@@ -148,9 +157,9 @@ const initialWidgets: WidgetItem[] = [
 
 const initialTheme: ThemeConfig = {
   mode: 'dark',
-  accentColor: '#3b82f6', // blue-500
+  accentColor: '#3b82f6',
   glassOpacity: 0.75,
-  blurStrength: 16,
+  blurStrength: 24,
   borderRadius: '0.75rem',
   fontFamily: 'Inter, sans-serif',
   wallpaperUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1920&auto=format&fit=crop&q=80',
@@ -218,6 +227,98 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [extensions, setExtensions] = useState<ExtensionItem[]>(initialExtensions);
   const [settings, setSettings] = useState<AppSettings>(initialSettings);
   const [toasts, setToasts] = useState<Toast[]>([]);
+
+  // Comprehensive 156+ Settings System Initialization
+  const [settingsValues, setSettingsValues] = useState<Record<string, any>>(() => {
+    const saved = localStorage.getItem('pccc_settings_156');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        // fallback
+      }
+    }
+    const defaults: Record<string, any> = {};
+    ALL_SETTINGS_SCHEMA.forEach(opt => {
+      defaults[opt.id] = opt.defaultValue;
+    });
+    return defaults;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('pccc_settings_156', JSON.stringify(settingsValues));
+  }, [settingsValues]);
+
+  const updateSettingValue = (id: string, value: any) => {
+    setSettingsValues(prev => {
+      const next = { ...prev, [id]: value };
+      // Sync specific key properties to theme or settings if needed
+      if (id === 'accent_color') {
+        setTheme(t => ({ ...t, accentColor: value }));
+      }
+      if (id === 'surface_opacity') {
+        setTheme(t => ({ ...t, glassOpacity: value }));
+      }
+      if (id === 'blur_intensity') {
+        setTheme(t => ({ ...t, blurStrength: value }));
+      }
+      if (id === 'wallpaper_url') {
+        setTheme(t => ({ ...t, wallpaperUrl: value }));
+      }
+      return next;
+    });
+    addToast('Preferencia actualizada', `Se guardó el cambio en la opción #${id}`, 'success');
+  };
+
+  const resetSettingValue = (id: string) => {
+    const opt = ALL_SETTINGS_SCHEMA.find(o => o.id === id);
+    if (!opt) return;
+    setSettingsValues(prev => ({ ...prev, [id]: opt.defaultValue }));
+    addToast('Restaurado', `Opción ${opt.name} restablecida a su valor predeterminado`, 'info');
+  };
+
+  const resetCategoryValues = (category: string) => {
+    setSettingsValues(prev => {
+      const next = { ...prev };
+      ALL_SETTINGS_SCHEMA.filter(o => o.category === category).forEach(opt => {
+        next[opt.id] = opt.defaultValue;
+      });
+      return next;
+    });
+    addToast('Categoría restaurada', `Se restablecieron los valores de ${category}`, 'info');
+  };
+
+  const resetAllSettingsValues = () => {
+    const defaults: Record<string, any> = {};
+    ALL_SETTINGS_SCHEMA.forEach(opt => {
+      defaults[opt.id] = opt.defaultValue;
+    });
+    setSettingsValues(defaults);
+    addToast('Restauración completa', 'Se restablecieron las 156 opciones a sus valores originales', 'success');
+  };
+
+  const exportSettingsJson = () => {
+    return JSON.stringify({
+      version: '2.5',
+      timestamp: new Date().toISOString(),
+      settings: settingsValues
+    }, null, 2);
+  };
+
+  const importSettingsJson = (jsonStr: string) => {
+    try {
+      const parsed = JSON.parse(jsonStr);
+      if (parsed && parsed.settings && typeof parsed.settings === 'object') {
+        setSettingsValues(prev => ({ ...prev, ...parsed.settings }));
+        addToast('Importación exitosa', 'Se cargaron las preferencias correctamente', 'success');
+        return true;
+      }
+      throw new Error('Formato inválido');
+    } catch (e) {
+      addToast('Error al importar', 'El archivo no contiene un esquema válido de PC Control Center', 'error');
+      return false;
+    }
+  };
 
   // Simulated live hardware stats update
   useEffect(() => {
@@ -471,6 +572,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         uninstallExtension,
         settings,
         updateSettings,
+        settingsValues,
+        updateSettingValue,
+        resetSettingValue,
+        resetCategoryValues,
+        resetAllSettingsValues,
+        exportSettingsJson,
+        importSettingsJson,
         toasts,
         addToast,
         removeToast,
