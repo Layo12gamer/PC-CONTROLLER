@@ -1,0 +1,6 @@
+{
+  "name": "PC Control Center",
+  "description": "Ecosistema completo para administrar, optimizar y personalizar Windows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
