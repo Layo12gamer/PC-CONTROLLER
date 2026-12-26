@@ -42,6 +42,7 @@ export function UpdateCenter() {
       }
     };
     window.addEventListener('pc-control-update-found', onUpdateFound);
+    void runCheck();
     return () => window.removeEventListener('pc-control-update-found', onUpdateFound);
   }, []);
 
