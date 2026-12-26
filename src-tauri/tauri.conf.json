@@ -9,34 +9,6 @@
     "beforeBuildCommand": "npm run build",
     "frontendDist": "pccontrol://localhost/index.html"
   },
-  "app": {
-    "windows": [{
-      "label": "main",
-      "title": "PC Control Center",
-      "width": 1160,
-      "height": 760,
-      "minWidth": 940,
-      "minHeight": 620,
-      "center": true,
-      "resizable": true,
-      "fullscreen": false
-    }],
-    "security": { "capabilities": ["default"] }
-  },
-  "bundle": {
-    "active": true,
-    "targets": ["nsis", "msi"],
-    "category": "Utility",
-    "shortDescription": "Windows workspace and system control center",
-    "longDescription": "A modular desktop workspace for Windows system insights, file organization, media, widgets and personalization.",
-    "windows": { "nsis": { "installMode": "currentUser" } },
-    "resources": { "../dist/": "frontend-fallback/" },
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ]
-  }
+  "app": {"windows":[{"label":"main","title":"PC Control Center","width":1080,"height":720,"minWidth":900,"minHeight":600,"center":true,"resizable":true,"fullscreen":false}],"security":{"capabilities":["default"]}},
+  "bundle": {"active":true,"targets":["nsis","msi"],"category":"Utility","shortDescription":"Windows workspace and system control center","longDescription":"A modular desktop workspace for Windows system insights, file organization, media, widgets and personalization.","windows":{"nsis":{"installMode":"currentUser"}},"resources":{"../dist/":"frontend-fallback/"},"icon":["icons/32x32.png","icons/128x128.png","icons/128x128@2x.png","icons/icon.icns","icons/icon.ico"]}
 }
