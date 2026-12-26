@@ -1,0 +1,54 @@
+name: Publish frontend update package
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    name: Build and publish frontend ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Package frontend
+        shell: bash
+        run: |
+          cd dist
+          zip -qr ../frontend-update.zip .
+          cd ..
+          HASH="$(sha256sum frontend-update.zip | cut -d ' ' -f 1)"
+          VERSION="1.0.${GITHUB_RUN_NUMBER}"
+          ARCHIVE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/frontend-${GITHUB_RUN_NUMBER}/frontend-update.zip"
+          printf '{"version":"%s","archiveUrl":"%s","sha256":"%s","commit":"%s","notes":"Actualización automática del frontend."}\n' \
+            "$VERSION" "$ARCHIVE_URL" "$HASH" "$GITHUB_SHA" > frontend-update.json
+
+      - name: Publish ZIP package and manifest
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: frontend-${{ github.run_number }}
+          name: Frontend update ${{ github.run_number }}
+          body: "Paquete interno de archivos de PC Control Center. No contiene instaladores."
+          files: |
+            frontend-update.zip
+            frontend-update.json
+          make_latest: true

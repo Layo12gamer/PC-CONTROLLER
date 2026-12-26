@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { ALL_SETTINGS_SCHEMA, SETTINGS_CATEGORIES, SettingOption } from '../config/settingsSchema';
+import { UpdateCenter } from '../components/UpdateCenter';
 import {
   Settings,
   Palette,
@@ -122,6 +123,8 @@ export function SettingsModule() {
           </button>
         </div>
       </div>
+
+      <UpdateCenter />
 
       {/* Search Bar */}
       <div className="relative">
