@@ -1,55 +1,71 @@
 name: Build initial Windows installer
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      release_tag:
-        description: "Tag for the initial installer release"
-        required: true
-        default: "initial-v1.0.0"
 
 permissions:
   contents: write
 
 jobs:
   build-installer:
-    name: Build Windows installers
+    name: Build and publish first Windows installer
     runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check whether the initial release already exists
+        id: release_check
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view initial-v1.0.0 *> $null
+          if ($LASTEXITCODE -eq 0) {
+            "exists=true" >> $env:GITHUB_OUTPUT
+            Write-Host "The initial installer release already exists. Nothing to rebuild."
+          } else {
+            "exists=false" >> $env:GITHUB_OUTPUT
+            Write-Host "No initial installer release found. Building it now."
+          }
+
       - name: Setup Node
+        if: steps.release_check.outputs.exists == 'false'
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install Rust
+        if: steps.release_check.outputs.exists == 'false'
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install frontend dependencies
+        if: steps.release_check.outputs.exists == 'false'
         run: npm install
 
       - name: Generate application icons
+        if: steps.release_check.outputs.exists == 'false'
         run: npm run tauri:icons
 
-      - name: Build Tauri installers
+      - name: Build Windows installer
+        if: steps.release_check.outputs.exists == 'false'
         run: npm run build:desktop
 
       - name: Publish initial installer release
+        if: steps.release_check.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.release_tag }}
+          tag_name: initial-v1.0.0
           name: PC Control Center — Initial Windows Installer
+          target_commitish: main
           body: |
             Initial Windows installation package for PC Control Center.
 
-            Download the NSIS installer (.exe) for the recommended per-user installation.
-            The MSI package is also included as an alternative.
-
-            Future frontend updates are delivered internally by the app; this installer is for first-time installation.
-          files: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/bundle/msi/*.msi
+            Download PC-Control-Center-Setup.exe to install the application.
+            Future frontend updates are delivered internally by the app; this installer is only for first-time installation.
+          files: src-tauri/target/release/bundle/nsis/*.exe
           draft: false
           prerelease: false
+          make_latest: false
