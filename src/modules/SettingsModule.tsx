@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { Settings, Shield, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { UpdateCenter } from '../components/UpdateCenter';
 
 export function SettingsModule() {
   const { settings, updateSettings, modules, toggleModule } = useApp();
@@ -12,6 +13,8 @@ export function SettingsModule() {
         <h2 className="text-xl font-bold text-white mb-1">Ecosystem Settings</h2>
         <p className="text-xs text-slate-400">Manage global modules, Windows integration behavior, and system updates</p>
       </div>
+
+      <UpdateCenter />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* General Settings */}
